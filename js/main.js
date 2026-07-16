@@ -9,12 +9,11 @@
   });
 
   function initCarousel() {
-    const wrapper = document.querySelector(".elementor-image-carousel-wrapper.swiper");
+    const wrapper = document.querySelector(".carousel.swiper");
     if (!wrapper || typeof Swiper === "undefined") return;
 
-    const nextEl = wrapper.querySelector(".elementor-swiper-button-next");
-    const prevEl = wrapper.querySelector(".elementor-swiper-button-prev");
-    const widget = wrapper.closest(".elementor-widget-image-carousel");
+    const nextEl = wrapper.querySelector(".carousel__nav--next");
+    const prevEl = wrapper.querySelector(".carousel__nav--prev");
 
     const pagination = document.createElement("div");
     pagination.className = "carousel-pagination";
@@ -31,11 +30,7 @@
       pagination.appendChild(dot);
     }
 
-    if (widget) {
-      widget.appendChild(pagination);
-    } else {
-      wrapper.after(pagination);
-    }
+    wrapper.after(pagination);
 
     const dots = pagination.querySelectorAll(".carousel-pagination__dot");
 
@@ -86,7 +81,7 @@
   }
 
   function initAccordion() {
-    const items = document.querySelectorAll(".e-n-accordion-item");
+    const items = document.querySelectorAll(".accordion__item");
 
     items.forEach((item) => {
       item.addEventListener("toggle", () => {
@@ -102,7 +97,7 @@
   }
 
   function initContactForm() {
-    const form = document.querySelector(".elementor-form");
+    const form = document.querySelector(".contact-form");
     if (!form) return;
 
     const phoneInput = form.querySelector('input[type="tel"]');
@@ -145,7 +140,7 @@
 
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.querySelector(".elementor-button-text").textContent = "ENVIANDO…";
+        submitBtn.textContent = "ENVIANDO…";
       }
 
       await wait(800);
@@ -156,7 +151,7 @@
 
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.querySelector(".elementor-button-text").textContent = "ENVIAR";
+        submitBtn.textContent = "ENVIAR";
       }
     });
   }
@@ -179,7 +174,7 @@
   }
 
   function getFieldGroup(input) {
-    return input.closest(".elementor-field-group");
+    return input.closest(".form-field");
   }
 
   function setFieldError(input, message) {
@@ -258,7 +253,7 @@
   }
 
   function clearAllFieldStates(form) {
-    form.querySelectorAll(".elementor-field-group").forEach((group) => {
+    form.querySelectorAll(".form-field").forEach((group) => {
       group.classList.remove("is-invalid", "is-valid");
       const errorEl = group.querySelector(".field-error");
       if (errorEl) errorEl.remove();
