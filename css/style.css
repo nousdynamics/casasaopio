@@ -736,6 +736,11 @@ strong {
   color: var(--csp-primary);
 }
 
+.contact__whatsapp {
+  width: min(100%, 480px);
+  margin-top: 2rem;
+}
+
 .contact-form {
   display: flex;
   flex-direction: column;
